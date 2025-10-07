@@ -1,0 +1,51 @@
+<html>
+
+<body>
+    <script>
+        class Vehicle {
+            constructor(brand) {
+                this.brand = brand;
+            }
+            info() {
+                return "This is a " + this.brand;
+            }
+        }
+
+        class Car extends Vehicle {
+            constructor(brand, model) {
+                super(brand);
+                this.model = model;
+            }
+            show() {
+                return this.info() + ", model: " + this.model;
+            }
+            static yearOfPurchase(year) {
+                return "Car purchased in " + year;
+            }
+        }
+
+        class Scooter extends Vehicle {
+            constructor(brand, type) {
+                super(brand);
+                this.type = type;
+            }
+            show() {
+                return this.info() + ", type: " + this.type;
+            }
+            static registrationNumber(reg) {
+                return "Scooter registration: " + reg;
+            }
+        }
+        
+        let myCar = new Car("Ford", "Mustang");
+        let myScooter = new Scooter("Honda", "Electric");
+
+        document.write("<br>" + myCar.show());
+        document.write("<br>" + Car.yearOfPurchase(2016));
+        document.write("<br>" + myScooter.show());
+        document.write("<br>" + Scooter.registrationNumber("KA01AB1234"));
+    </script>
+</body>
+
+</html>
+
